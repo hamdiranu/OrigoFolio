@@ -66,6 +66,33 @@ function patchThreeuiSource(label: string, idFragment: string, edits: Edit[]): P
 /** Build-time edits to the Kage temple renderer. */
 const templeEdits: Edit[] = [
     {
+      why: "low-power devices: the renderer's own low-quality mode",
+      // The packaged default only picks "low" on touch-only screens. Old
+      // laptops and desktops need it too: fewer instanced plants, embers,
+      // lanterns and rain, smaller shadow maps, no MSAA in the scene target.
+      // `globalThis.__templeLowPower` is set by src/lib/perf.ts before the
+      // scene mounts; `?q=` in the URL still wins, as before.
+      find: 'Se("q", qe ? "low" : "high")',
+      replace: 'Se("q", qe || globalThis.__templeLowPower ? "low" : "high")',
+    },
+    {
+      why: "low-power devices: skip the post chain",
+      // Bright pass, four blur levels and the composite are five extra
+      // full-screen passes a frame — the biggest single cost on a weak GPU.
+      // With it off the renderer tone-maps directly (the lantern edit below
+      // already allows for that path), so the scene loses its bloom but not
+      // its look. `?post=` still overrides.
+      find: 'le = Se("post", "1") !== "0"',
+      replace: 'le = Se("post", globalThis.__templeLowPower ? "0" : "1") !== "0"',
+    },
+    {
+      why: "low-power devices: render at 1x",
+      // The renderer's adaptive scaler still drops below this under load;
+      // this only lowers where it starts. `?dpr=` still overrides.
+      find: 'mt("dpr", K ? 1.4 : 1.8)',
+      replace: 'mt("dpr", globalThis.__templeLowPower ? 1 : K ? 1.4 : 1.8)',
+    },
+    {
       why: "scroll-driven camera",
       // The renderer ships the landing page's full fly-through: a Catmull-Rom
       // spline through six waypoints (hero, sanmon, gardens, craft, afterlight,

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { navLinks } from "@/constants";
 import { useTopDock } from "@/hooks/useTopDock";
+import { revealRef } from "@/lib/reveal";
 
 // 16x16 line icons matching the dock's stroke style — the stylesheet paints
 // them via `stroke: currentColor`, so they inherit the item's lit/dim state.
@@ -37,7 +38,7 @@ const NavBar = () => {
 
   return (
     <div className="navbar-dock animated-top-dock-component atd-modern">
-      <header className="atd-modern__bar">
+      <header ref={revealRef} className="atd-modern__bar reveal reveal--down">
         <a className="atd-modern__brand" href="#hero">
           <span className="atd-modern__mark" aria-hidden="true">
             <svg viewBox="0 0 24 24">

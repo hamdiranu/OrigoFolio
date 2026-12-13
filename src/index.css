@@ -1,4 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+/* Mona Sans is linked from index.html, not @imported here: an @import only
+   starts once this file has arrived, which chains a third round trip in front
+   of the first paint of text. */
 @import "tailwindcss";
 
 :root {
@@ -122,16 +124,22 @@ section {
       @apply flex xl:flex-row flex-col gap-10 justify-between;
     }
 
-    .first-project-wrapper {
-      @apply h-full flex flex-col justify-between xl:w-[60%];
+    /* The covers are the projects' own 16:10 marketing art with the headline
+       baked in, so the boxes hold that ratio instead of a viewport height —
+       cropping to a fixed height would cut the copy off. Midatyche's 14:9 art
+       loses a sliver of empty sky top and bottom. The box is sized before the
+       image arrives, so nothing shifts when it does. */
+    .image-wrapper {
+      @apply relative overflow-hidden rounded-xl bg-black-50;
+      aspect-ratio: 16 / 10;
 
-      .image-wrapper {
-        @apply xl:h-[70vh] md:h-[50vh] h-96 relative;
-
-        img {
-          @apply w-full h-full object-cover rounded-xl absolute inset-0;
-        }
+      img {
+        @apply absolute inset-0 w-full h-full object-cover;
       }
+    }
+
+    .first-project-wrapper {
+      @apply h-full flex flex-col xl:w-[60%];
 
       .text-content {
         @apply space-y-5 mt-5;
@@ -145,19 +153,34 @@ section {
     .project-list-wrapper {
       @apply flex md:flex-row flex-col xl:flex-col gap-10 xl:w-[40%];
 
-      /* the v2 screenshots are full-bleed 2800x1800 (1.56), where the originals
-         were letterboxed art that needed side padding and a pastel plate behind
-         them — so these now crop to fill rather than sitting inside a frame */
-      .image-wrapper {
-        @apply xl:h-[37vh] md:h-52 lg:h-72 h-64 relative rounded-xl overflow-hidden py-0;
+      /* side by side at md, so each card has to claim its share of the row —
+         an aspect-ratio box has no width of its own to offer */
+      .project {
+        @apply flex-1 min-w-0;
       }
 
-      img {
-        @apply w-full h-full object-cover rounded-xl;
+      .project-link {
+        @apply block rounded-xl;
+
+        img {
+          @apply transition-transform duration-500 ease-out;
+        }
+
+        &:hover img {
+          @apply scale-[1.03];
+        }
+
+        &:focus-visible {
+          @apply outline-none ring-2 ring-white/70 ring-offset-4 ring-offset-black;
+        }
       }
 
       h2 {
         @apply text-lg md:text-xl lg:text-2xl font-semibold mt-5;
+      }
+
+      .project-stack {
+        @apply mt-2 text-sm md:text-base text-blue-50;
       }
     }
   }
@@ -517,6 +540,33 @@ section {
   pointer-events: none;
 }
 
+/* Painted stand-in for the temple world: the moon's red glow over a cold
+   night. It is what shows while the 3D scene builds, and the whole backdrop on
+   devices that skip WebGL (data-perf="minimal"). Pure gradients, so it costs a
+   single paint and nothing per frame. */
+.site-background__static {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 24%, #d8492f 0, #a62a1c 2.2%, transparent 2.6%),
+    radial-gradient(circle at 70% 24%, rgba(150, 36, 22, 0.42), transparent 22%),
+    radial-gradient(ellipse 90% 60% at 70% 24%, rgba(80, 18, 12, 0.35), transparent 70%),
+    radial-gradient(ellipse 120% 70% at 50% 115%, #0c1a1d 0%, transparent 60%),
+    linear-gradient(180deg, #06090d 0%, #071014 55%, #05070a 100%);
+}
+
+/* the scene sits over the painted sky and fades in once its first frame is
+   drawn, rather than replacing black with a finished world in one frame */
+.site-background .temple-night-scene {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.site-background .temple-night-canvas {
+  transition: opacity 1.4s ease;
+}
+
 /* darkens the scene so body copy stays readable over the moon and lanterns.
    the scene's own canvas sets z-index 1, so the scrim has to clear it. */
 .site-background__scrim {
@@ -534,4 +584,64 @@ section {
 /* the page's own black would otherwise paint straight over the backdrop */
 body {
   background-color: transparent;
+}
+
+/* Scroll-in fades (driven by lib/reveal.ts). Opacity and `translate` only, so
+   the browser runs them on the compositor; `translate` also leaves any
+   existing `transform` on the element alone. Don't put .reveal on an element
+   that uses Tailwind's translate-* utilities — those set `translate` too. */
+.reveal {
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  translate: 0 28px;
+  transition:
+    opacity 0.9s var(--reveal-ease) var(--reveal-delay, 0ms),
+    translate 1s var(--reveal-ease) var(--reveal-delay, 0ms);
+}
+
+.reveal--down {
+  translate: 0 -16px;
+}
+
+.reveal--fade {
+  translate: none;
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    translate: none;
+    transition: opacity 0.5s ease var(--reveal-delay, 0ms);
+  }
+}
+
+/* Lighter rendering for older devices (lib/perf.ts sets data-perf).
+   backdrop-filter is the expensive part of the glass look: every blurred panel
+   re-samples whatever is behind it each frame, and behind all of them is a
+   live WebGL scene. Swap it for a near-opaque fill that reads the same. */
+html[data-perf="low"],
+html[data-perf="minimal"] {
+  --glass-bg: linear-gradient(
+    160deg,
+    rgba(30, 33, 45, 0.94),
+    rgba(14, 15, 22, 0.96)
+  );
+  --glass-blur: none;
+}
+
+html[data-perf="low"] .navbar-dock .atd-modern__bar,
+html[data-perf="minimal"] .navbar-dock .atd-modern__bar,
+html[data-perf="low"] .navbar-dock .atd-modern__item,
+html[data-perf="minimal"] .navbar-dock .atd-modern__item {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-perf="low"] .navbar-dock .atd-modern__bar,
+html[data-perf="minimal"] .navbar-dock .atd-modern__bar {
+  background: linear-gradient(180deg, #191b24f5, #0c0d12f2);
 }

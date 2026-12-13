@@ -1,5 +1,6 @@
 import { useCallback, useRef } from "react";
-import { SpinningBorderButton } from "@designcodeio/threeui";
+// the component's own entry, so this chunk doesn't pull in the package index
+import { SpinningBorderButton } from "@designcodeio/threeui/components/SpinningBorderButton";
 
 type LiveDemoButtonProps = {
   href: string;

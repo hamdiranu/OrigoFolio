@@ -1,4 +1,5 @@
 import { techMarquee } from "@/constants";
+import { revealRef } from "@/lib/reveal";
 
 const TechMarqueeItem = ({ label }: { label: string }) => (
   <div className="flex-none flex-center px-6 md:px-8">
@@ -9,7 +10,7 @@ const TechMarqueeItem = ({ label }: { label: string }) => (
 );
 
 const LogoShowcase = () => (
-  <div className="md:my-20 my-10 relative">
+  <div ref={revealRef} className="md:my-20 my-10 relative reveal reveal--fade">
     <div className="gradient-edge" />
     <div className="gradient-edge" />
 

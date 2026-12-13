@@ -4,6 +4,7 @@ import emailjs from "@emailjs/browser";
 import ContactExperience from "@/components/three/contact/ContactExperience";
 import TitleHeader from "@/components/TitleHeader";
 import { contactDetails } from "@/constants";
+import { revealDelay, revealRef } from "@/lib/reveal";
 
 interface ContactForm {
   name: string;
@@ -59,7 +60,10 @@ const Contact = () => {
         />
         <div className="grid-12-cols mt-16">
           <div className="xl:col-span-5 flex flex-col gap-7">
-            <div className="card-border rounded-xl p-10 flex flex-col gap-4">
+            <div
+              ref={revealRef}
+              className="card-border rounded-xl p-10 flex flex-col gap-4 reveal"
+            >
               <a
                 href={`mailto:${contactDetails.email}`}
                 className="text-white-50 text-lg hover:text-white transition-colors break-all"
@@ -85,7 +89,11 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="flex-center card-border rounded-xl p-10">
+            <div
+              ref={revealRef}
+              className="flex-center card-border rounded-xl p-10 reveal"
+              style={revealDelay(120)}
+            >
               <form
                 ref={formRef}
                 onSubmit={handleSubmit}
@@ -144,7 +152,11 @@ const Contact = () => {
               </form>
             </div>
           </div>
-          <div className="xl:col-span-7 min-h-96">
+          <div
+            ref={revealRef}
+            className="xl:col-span-7 min-h-96 reveal"
+            style={revealDelay(200)}
+          >
             <div className="bg-[#cd7c2e] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
               <ContactExperience />
             </div>

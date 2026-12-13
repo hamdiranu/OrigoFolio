@@ -25,6 +25,8 @@ export interface TechStackIcon {
   modelPath: string;
   scale: number;
   rotation: [number, number, number];
+  /** Short mark shown instead of the 3D model on devices without WebGL. */
+  badge: string;
 }
 
 export interface ExpCard {
@@ -50,6 +52,25 @@ export interface EducationCard {
    *  on transparent backgrounds with differing amounts of built-in padding,
    *  so each needs its own scale to read at the same size. */
   logoHeightClass?: string;
+}
+
+export interface ProjectImage {
+  /** Path prefix: `${base}-960.webp` and `${base}-1600.webp` must both exist. */
+  base: string;
+  /** Intrinsic size of the 1600w file, so the box is reserved before it loads. */
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface Project {
+  name: string;
+  title: string;
+  description: string;
+  /** Short stack line shown under the smaller cards. */
+  stack: string;
+  image: ProjectImage;
+  liveUrl?: string;
 }
 
 export interface SocialLink {

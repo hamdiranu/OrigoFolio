@@ -2,13 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/images/png/initial-hr.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/png/initial-hr-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
     <meta
       name="description"
       content="Hamdi Ranuharja — Front-End Engineer with 5+ years of experience building React, Vue, and Next.js applications."
     />
     <title>Hamdi Ranuharja &mdash; Front-End Engineer</title>
+
+    <!-- open both font origins while the HTML is still parsing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap"
+    />
+
+    <!-- paint black from the first frame, before the stylesheet lands.
+         (no color-scheme here: the live-demo button's iframe pins its own to
+         "normal", and a mismatch makes browsers paint an opaque box behind it) -->
+    <style>
+      html { background: #000; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

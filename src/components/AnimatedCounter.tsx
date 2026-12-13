@@ -1,9 +1,11 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/all";
+// the plugin's own entry — "gsap/all" drags every plugin into the first chunk
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { counterItems } from "@/constants";
+import { revealDelay, revealRef } from "@/lib/reveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,8 +52,10 @@ const AnimatedCounter = () => {
             key={index}
             ref={(el) => {
               if (el) countersRef.current[index] = el;
+              return revealRef(el);
             }}
-            className="card-border rounded-lg p-10 flex flex-col justify-center"
+            className="card-border rounded-lg p-10 flex flex-col justify-center reveal"
+            style={revealDelay(index * 90)}
           >
             <div className="counter-number text-white-50 text-5xl font-bold mb-2">
               0 {item.suffix}
