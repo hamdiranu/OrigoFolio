@@ -1,8 +1,9 @@
 import { contactDetails, socialLinks } from "@/constants";
+import { revealRef } from "@/lib/reveal";
 
 const Footer = () => {
   return (
-    <footer className="footer">
+    <footer ref={revealRef} className="footer reveal reveal--fade">
       <div className="footer-container">
         <div className="flex flex-col justify-center">
           <a

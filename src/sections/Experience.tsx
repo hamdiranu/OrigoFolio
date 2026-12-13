@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,6 +10,10 @@ import { expCards } from "@/constants";
 gsap.registerPlugin(ScrollTrigger);
 
 const Experience = () => {
+  // Scoped: Education reuses the .timeline-card class, and with sections now
+  // mounting independently these selectors must only ever see this section.
+  const sectionRef = useRef<HTMLElement>(null);
+
   useGSAP(() => {
     // Loop through each timeline card and animate them in
     // as the user scrolls to each card
@@ -80,10 +85,11 @@ const Experience = () => {
         },
       });
     }, "<"); // position parameter - insert at the start of the animation
-  }, []);
+  }, { scope: sectionRef });
 
   return (
     <section
+      ref={sectionRef}
       id="experience"
       className="flex-center md:mt-40 mt-20 section-padding xl:px-0"
     >

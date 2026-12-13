@@ -1,59 +1,59 @@
-import { OrbitControls } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
+import { lazy, Suspense, useState } from "react";
 
 import { useInViewport } from "@/hooks/useInViewport";
+import { usePerfTier } from "@/lib/perf";
 
-import Computer from "./Computer";
+// the desk model alone is ~11 MB, so the scene and its loader are their own
+// chunk and nothing is fetched until it's wanted
+const ContactScene = lazy(() => import("./ContactScene"));
 
-const ContactScene = () => {
-  return (
-    <Canvas
-      shadows
-      dpr={[1, 1.5]}
-      frameloop="demand"
-      camera={{ position: [0, 3, 7], fov: 45 }}
-    >
-      <ambientLight intensity={0.5} color="#fff4e6" />
+interface DeskPosterProps {
+  onLoad?: () => void;
+}
 
-      <directionalLight position={[5, 5, 3]} intensity={2.5} color="#ffd9b3" />
-
-      <directionalLight
-        position={[5, 9, 1]}
-        castShadow
-        intensity={2.5}
-        color="#ffd9b3"
-      />
-
-      <OrbitControls
-        enableZoom={false}
-        minPolarAngle={Math.PI / 5}
-        maxPolarAngle={Math.PI / 2}
-      />
-
-      <group scale={[1, 1, 1]}>
-        <mesh
-          receiveShadow
-          position={[0, -1.5, 0]}
-          rotation={[-Math.PI / 2, 0, 0]}
-        >
-          <planeGeometry args={[30, 30]} />
-          <meshStandardMaterial color="#a46b2d" />
-        </mesh>
-      </group>
-
-      <group scale={0.0027} position={[0, -1.5, -2]}>
-        <Computer />
-      </group>
-    </Canvas>
-  );
-};
+/** What sits in the panel until (or instead of) the 3D desk. */
+const DeskPoster = ({ onLoad }: DeskPosterProps) => (
+  <div className="w-full h-full min-h-96 flex flex-col items-center justify-center gap-6 p-10 text-center cursor-default">
+    <span className="text-7xl" aria-hidden="true">
+      🖥️
+    </span>
+    <p className="text-black-100 text-2xl md:text-3xl font-semibold max-w-sm">
+      Let’s build something fast, together.
+    </p>
+    {onLoad && (
+      <button
+        type="button"
+        onClick={onLoad}
+        className="rounded-full bg-black-100 text-white-50 px-6 py-3 font-medium transition-colors hover:bg-black-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black-100"
+      >
+        Load the 3D desk (11 MB)
+      </button>
+    )}
+  </div>
+);
 
 const ContactExperience = () => {
-  const { ref, hasBeenVisible } = useInViewport<HTMLDivElement>();
+  const tier = usePerfTier();
+  const [optedIn, setOptedIn] = useState(false);
+  const { ref, hasBeenVisible } = useInViewport<HTMLDivElement>({
+    rootMargin: "400px",
+  });
+
+  // the full scene loads on its own only where it can be afforded; the low
+  // tier gets it on request, and the minimal tier (no WebGL) never does
+  const wantScene = tier === "high" ? hasBeenVisible : tier === "low" && optedIn;
 
   return (
     <div ref={ref} className="w-full h-full">
-      {hasBeenVisible && <ContactScene />}
+      {wantScene ? (
+        <Suspense fallback={<DeskPoster />}>
+          <ContactScene lite={tier !== "high"} />
+        </Suspense>
+      ) : tier === "high" ? null : (
+        <DeskPoster
+          onLoad={tier === "low" ? () => setOptedIn(true) : undefined}
+        />
+      )}
     </div>
   );
 };

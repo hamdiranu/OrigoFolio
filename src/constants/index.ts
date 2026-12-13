@@ -4,6 +4,7 @@ import type {
   EducationCard,
   ExpCard,
   NavLink,
+  Project,
   SocialLink,
   TechStackIcon,
   WordItem,
@@ -39,6 +40,54 @@ const words: WordItem[] = [
   { text: "Load Fast", imgPath: "/images/svg/zap.svg" },
   { text: "Stay Tested", imgPath: "/images/svg/concepts.svg" },
   { text: "Age Well", imgPath: "/images/svg/sparkle.svg" },
+];
+
+// The first entry is the large featured card; the rest stack beside it.
+// Covers are 1600w/960w WebP cut from the project's own marketing art, which
+// has its copy baked in, so the showcase boxes keep their aspect ratio rather
+// than cropping to a fixed height.
+const projects: Project[] = [
+  {
+    name: "Bird Garage",
+    title: "Bird Garage — Pick Your Ride, in Full 3D",
+    description:
+      "A game-style 3D car-select screen for the Bluebird Group fleet (an unofficial fan project). Spin 16 scanned cars on a showroom turntable, compare two side by side, switch between day and night showrooms, or park one in your room with AR. Built with Next.js 16, React 19, React Three Fiber and GSAP, in about 5 MB on first visit.",
+    stack: "Next.js · React Three Fiber · Three.js · GSAP",
+    image: {
+      base: "/images/projects/bird-garage",
+      width: 1600,
+      height: 1000,
+      alt: "Bird Garage 3D car-select screen showing a Bluebird taxi on a showroom turntable",
+    },
+    liveUrl: "https://bird-garage.netlify.app",
+  },
+  {
+    name: "Midatyche",
+    title: "Midatyche — Gold Scalping, Zoned in Real Time",
+    description:
+      "A live XAUUSD dashboard built on the Pivot and Control method: it finds supply and demand zones on every new candle, draws the full trade plan, and backs each forecast with a backtest.",
+    stack: "React · Vite · TypeScript · Lightweight Charts",
+    image: {
+      base: "/images/projects/midatyche",
+      width: 1600,
+      height: 1028,
+      alt: "Midatyche XAUUSD dashboard with PAC zones, forecast and backtest panels",
+    },
+  },
+  {
+    name: "DummyJSON Store",
+    title: "DummyJSON Store — E-Commerce Admin & Storefront",
+    description:
+      "A mini e-commerce platform with a fully interactive analytics dashboard: products, users, carts and revenue at a glance, plus a complete shop-to-checkout flow.",
+    stack: "Vue 3 · Vite · TypeScript · TanStack Query",
+    image: {
+      base: "/images/projects/dummyjson-store",
+      width: 1600,
+      height: 1000,
+      alt: "DummyJSON Store analytics dashboard and mobile shop view",
+    },
+    liveUrl: "https://hamdi-dummy-store.netlify.app",
+  },
 ];
 
 const counterItems: CounterItem[] = [
@@ -89,6 +138,7 @@ const techStackIcons: TechStackIcon[] = [
     modelPath: "/models/react_logo-transformed.glb",
     scale: 1,
     rotation: [0, 0, 0],
+    badge: "⚛",
   },
   // Both SVG-extruded logos are only ~0.1 units wide, so they need a much
   // larger scale than the other models to match their on-card size.
@@ -97,24 +147,28 @@ const techStackIcons: TechStackIcon[] = [
     modelPath: "/models/ts-logo.glb",
     scale: 47,
     rotation: [0, 0, 0],
+    badge: "TS",
   },
   {
     name: "Vitest",
     modelPath: "/models/vitest-logo.glb",
     scale: 45,
     rotation: [0, 0, 0],
+    badge: "Vi",
   },
   {
     name: "Node.js",
     modelPath: "/models/node-transformed.glb",
     scale: 5,
     rotation: [0, -Math.PI / 2, 0],
+    badge: "JS",
   },
   {
     name: "Git & CI/CD",
     modelPath: "/models/git-svg-transformed.glb",
     scale: 0.05,
     rotation: [0, -Math.PI / 4, 0],
+    badge: "Git",
   },
 ];
 
@@ -136,11 +190,11 @@ const expCards: ExpCard[] = [
   {
     review:
       "Delivered client-facing products across the Alterra portfolio — Nisaetus, E-Telco, and Solfin — using React.js, Vue.js, and Next.js.",
-    imgPath: "/images/png/alterra_indonesia.png",
+    imgPath: "/images/png/alterra_indonesia.webp",
     // this export carries a wide transparent margin plus a glow, so the mark
     // reads much smaller than Blue Bird's lockup at the same height
     imgHeightClass: "h-24",
-    logoPath: "/images/png/alterra_indonesia.png",
+    logoPath: "/images/png/alterra_indonesia.webp",
     company: "Alterra",
     title: "Front-End Engineer",
     date: "May 2020 - September 2023",
@@ -157,7 +211,7 @@ const educationCards: EducationCard[] = [
     institution: "Universitas Indonesia",
     qualification: "Bachelor of Science",
     date: "2015 - 2019",
-    logoPath: "/images/png/Universitas_Indonesia.png",
+    logoPath: "/images/png/Universitas_Indonesia.webp",
     logoHeightClass: "h-10",
     review:
       "Where the strong grounding in mathematics comes from — the part of my background that still supports how I reason through logic and problem solving day to day.",
@@ -166,7 +220,7 @@ const educationCards: EducationCard[] = [
     institution: "Alterra Academy",
     qualification: "Full-Stack Engineer",
     date: "September 2019 - February 2020",
-    logoPath: "/images/png/alterra_academy.png",
+    logoPath: "/images/png/alterra_academy.webp",
     // square export whose mark occupies only the middle third; scaled up so it
     // matches the UI logo, with the transparent margin clipped by the chip
     logoHeightClass: "h-28",
@@ -198,6 +252,7 @@ export {
   educationCards,
   expCards,
   navLinks,
+  projects,
   socialLinks,
   techMarquee,
   techStackIcons,
