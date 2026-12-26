@@ -8,7 +8,7 @@ import { useSyncExternalStore } from "react";
  *            at 1x resolution, glass panels drop backdrop blur, the 3D cards
  *            render once instead of every frame, and the 11 MB desk model
  *            waits for a click.
- * - minimal: no WebGL at all — a static backdrop, and posters in place of the
+ * - minimal: no WebGL at all — a still of the temple, and posters in place of the
  *            3D scenes. For machines with no GPU or a software rasteriser.
  *
  * Starts from static signals (cores, memory, Save-Data, the WebGL renderer),

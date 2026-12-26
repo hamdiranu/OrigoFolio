@@ -16,13 +16,13 @@ type IdleWindow = Window & {
 };
 
 /**
- * Page-wide backdrop: a static painted night sky, with the Kage temple world
+ * Page-wide backdrop: a still of the Kage temple world, with the live scene
  * fading in over it once the hero copy has had its moment.
  *
  * Building the temple generates every texture procedurally on the main thread,
  * which on an older machine is a long freeze. Starting it on idle keeps that
  * freeze away from the first paint and the intro fade. On the "minimal" tier
- * it never starts at all and the static sky is the whole backdrop.
+ * it never starts at all and the still is the whole backdrop.
  */
 const SiteBackground = () => {
   const tier = usePerfTier();
