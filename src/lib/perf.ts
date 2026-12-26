@@ -5,9 +5,8 @@ import { useSyncExternalStore } from "react";
  *
  * - high:    everything on — full temple backdrop, glass blur, live 3D cards.
  * - low:     temple renders in its own low-quality mode without the post chain
- *            at 1x resolution, glass panels drop backdrop blur, the 3D cards
- *            render once instead of every frame, and the 11 MB desk model
- *            waits for a click.
+ *            at 1x resolution, glass panels drop backdrop blur, and the 3D
+ *            cards render once instead of every frame.
  * - minimal: no WebGL at all — a still of the temple, and posters in place of the
  *            3D scenes. For machines with no GPU or a software rasteriser.
  *

@@ -8,12 +8,6 @@ export interface WordItem {
   imgPath: string;
 }
 
-export interface CounterItem {
-  value: number;
-  suffix: string;
-  label: string;
-}
-
 export interface Ability {
   imgPath: string;
   title: string;
@@ -70,6 +64,7 @@ export interface Project {
   /** Short stack line shown under the smaller cards. */
   stack: string;
   image: ProjectImage;
+  /** Where the project runs. Without one the card has no Live Demo button. */
   liveUrl?: string;
 }
 

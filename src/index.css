@@ -38,7 +38,6 @@ section {
   --font-sans: "Mona Sans", sans-serif;
   --color-white-50: #d9ecff;
   --color-black-50: #1c1c21;
-  --color-black-100: #0e0e10;
   --color-black-200: #282732;
   --color-blue-50: #839cb5;
   --color-blue-100: #2d2d38;
@@ -47,9 +46,6 @@ section {
 @layer utilities {
   .flex-center {
     @apply flex justify-center items-center;
-  }
-  .flex-col-center {
-    @apply flex flex-col justify-center items-center;
   }
 }
 
@@ -66,29 +62,9 @@ section {
     @apply px-5 md:px-10 md:mt-40 mt-20;
   }
 
-  .mt-responsive {
-    @apply xl:mt-20 md:mt-0 mt-40;
-  }
-
   /* General Grids */
-  .grid-base {
-    @apply grid grid-cols-1;
-  }
-
-  .grid-2-cols {
-    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
-  }
-
   .grid-3-cols {
     @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6;
-  }
-
-  .grid-3-cols-md-tight {
-    @apply grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0;
-  }
-
-  .grid-4-cols {
-    @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-7;
   }
 
   .grid-12-cols {
@@ -107,7 +83,7 @@ section {
 
   /* a soft shadow behind the copy, which otherwise crosses the temple's lit
      windows and lanterns. Fades out before the section's own edge, so nothing
-     shows as a seam while scrolling into the counters. */
+     shows as a seam while scrolling into the next section. */
   .hero-layout::before {
     content: "";
     position: absolute;
@@ -134,10 +110,6 @@ section {
 
   .hero-badge {
     @apply bg-black-200 py-2 px-4 rounded-full w-fit text-sm md:text-base text-nowrap;
-  }
-
-  .hero-3d-layout {
-    @apply xl:w-[70%] w-full h-full min-h-[50vh] absolute xl:-top-20 top-24 xl:-right-20 right-0;
   }
 
   .app-showcase {
@@ -257,10 +229,6 @@ section {
     box-shadow: var(--glass-shadow);
   }
 
-  .marquee-item {
-    @apply md:w-40 w-32;
-  }
-
   .timeline-wrapper {
     @apply absolute top-0 xl:left-[35.5vw] md:left-10 left-5 h-full flex justify-center;
   }
@@ -315,14 +283,6 @@ section {
     input,
     textarea {
       @apply w-full px-4 py-4 md:text-base text-sm placeholder:text-blue-50 bg-blue-100 rounded-md;
-    }
-
-    a {
-      @apply w-full py-4 bg-white text-black font-semibold rounded-md flex justify-center items-center gap-2;
-
-      img {
-        @apply inline-block;
-      }
     }
   }
 
@@ -442,9 +402,6 @@ section {
   overflow: hidden;
   animation: marquee 60s linear infinite;
   will-change: transform;
-}
-.marquee-item {
-  float: left;
 }
 @keyframes marquee {
   0% {

@@ -1,17 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 
-interface UseInViewportOptions {
-  rootMargin?: string;
-  defaultVisible?: boolean;
-}
-
-export function useInViewport<T extends HTMLElement>({
-  rootMargin = "200px",
-  defaultVisible = false,
-}: UseInViewportOptions = {}) {
+/** `rootMargin` is how far outside the window still counts as in view. */
+export function useInViewport<T extends HTMLElement>(rootMargin: string) {
   const ref = useRef<T>(null);
-  const [isVisible, setIsVisible] = useState(defaultVisible);
-  const [hasBeenVisible, setHasBeenVisible] = useState(defaultVisible);
+  const [isVisible, setIsVisible] = useState(false);
+  const [hasBeenVisible, setHasBeenVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;

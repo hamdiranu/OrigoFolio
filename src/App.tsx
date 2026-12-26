@@ -31,7 +31,7 @@ const lazySections: {
   anchor?: string;
   placeholder: string;
 }[] = [
-  { load: loadShowcase, anchor: "work", placeholder: "min-h-[1100px]" },
+  { load: loadShowcase, anchor: "work", placeholder: "min-h-[1250px]" },
   { load: loadLogoShowcase, placeholder: "min-h-[250px]" },
   { load: loadFeatureCards, placeholder: "min-h-[400px]" },
   { load: loadExperience, anchor: "experience", placeholder: "min-h-[1500px]" },

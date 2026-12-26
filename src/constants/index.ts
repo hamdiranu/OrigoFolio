@@ -1,6 +1,5 @@
 import type {
   Ability,
-  CounterItem,
   EducationCard,
   ExpCard,
   NavLink,
@@ -73,6 +72,7 @@ const projects: Project[] = [
       height: 1028,
       alt: "Midatyche XAUUSD dashboard with PAC zones, forecast and backtest panels",
     },
+    liveUrl: "https://midatyche.netlify.app",
   },
   {
     name: "DummyJSON Store",
@@ -88,13 +88,6 @@ const projects: Project[] = [
     },
     liveUrl: "https://hamdi-dummy-store.netlify.app",
   },
-];
-
-const counterItems: CounterItem[] = [
-  { value: 5, suffix: "+", label: "Years of Experience" },
-  { value: 6, suffix: "", label: "Products Shipped" },
-  { value: 80, suffix: "%+", label: "Unit Test Coverage" },
-  { value: 3, suffix: "", label: "JS Frameworks Used" },
 ];
 
 // Marquee of the stack actually used across the Blue Bird Group and Alterra
@@ -237,6 +230,14 @@ const socialLinks: SocialLink[] = [
   },
 ];
 
+// "Ask AI about me": questions to start with. The answers come from
+// netlify/functions/ask.mts, which reads the rest of this file.
+const aiQuestions: string[] = [
+  "What is Hamdi strongest at?",
+  "Would Hamdi fit our front-end team?",
+  "Which project should I look at first?",
+];
+
 const contactDetails = {
   email: "hamdira@sci.ui.ac.id",
   phone: "+6282133318060",
@@ -247,8 +248,8 @@ const contactDetails = {
 
 export {
   abilities,
+  aiQuestions,
   contactDetails,
-  counterItems,
   educationCards,
   expCards,
   navLinks,

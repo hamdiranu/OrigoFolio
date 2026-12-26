@@ -12,29 +12,16 @@ import { useEffect, useRef } from "react";
  * pointer nears it, easing on a spring. Each item also gets `data-dock-near`,
  * which is what the package stylesheet hooks for the lit-up pill state.
  */
-export interface TopDockOptions {
-  /** px from an item's centre at which it starts responding */
-  proximity: number;
-  spring: number;
-  damping: number;
-  widthGrowth: number;
-  heightGrowth: number;
-  /** px the item slides down as it grows */
-  drop: number;
-  /** pin the track's width so growing items don't reflow the bar */
-  lockTrack: boolean;
-}
 
-// Matches ANIMATED_TOP_DOCK_DEFAULTS for the "modern" variant.
-const DEFAULTS: TopDockOptions = {
-  proximity: 122,
-  spring: 0.19,
-  damping: 0.7,
-  widthGrowth: 17,
-  heightGrowth: 16,
-  drop: 3.5,
-  lockTrack: true,
-};
+// These match ANIMATED_TOP_DOCK_DEFAULTS for the "modern" variant.
+/** px from an item's centre at which it starts responding */
+const PROXIMITY = 122;
+const SPRING = 0.19;
+const DAMPING = 0.7;
+const WIDTH_GROWTH = 17;
+const HEIGHT_GROWTH = 16;
+/** px the item slides down as it grows */
+const DROP = 3.5;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value));
@@ -48,10 +35,7 @@ interface DockItem {
   target: number;
 }
 
-function createTopDockController(
-  dock: HTMLElement,
-  getOptions: () => TopDockOptions
-) {
+function createTopDockController(dock: HTMLElement) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover:hover) and (pointer:fine)");
 
@@ -81,20 +65,19 @@ function createTopDockController(
     finePointer.matches;
 
   const render = () => {
-    const options = getOptions();
     for (const item of items) {
       const amount = clamp(item.value, 0, 1.08);
       // cap horizontal growth so short labels don't stretch out of proportion
-      const growWidth = Math.min(options.widthGrowth, item.baseWidth * 0.24);
+      const growWidth = Math.min(WIDTH_GROWTH, item.baseWidth * 0.24);
       item.element.style.width = `${(item.baseWidth + growWidth * amount).toFixed(2)}px`;
-      item.element.style.height = `${(item.baseHeight + options.heightGrowth * amount).toFixed(2)}px`;
-      item.element.style.transform = `translateY(${(amount * options.drop).toFixed(2)}px)`;
+      item.element.style.height = `${(item.baseHeight + HEIGHT_GROWTH * amount).toFixed(2)}px`;
+      item.element.style.transform = `translateY(${(amount * DROP).toFixed(2)}px)`;
     }
   };
 
   const measure = () => {
     enabled = canAnimate();
-    if (getOptions().lockTrack) dock.style.width = "";
+    dock.style.width = "";
 
     for (const item of items) {
       item.element.style.width = "";
@@ -113,9 +96,8 @@ function createTopDockController(
 
     tracking = false;
     animating = false;
-    if (getOptions().lockTrack) {
-      dock.style.width = `${dock.getBoundingClientRect().width.toFixed(2)}px`;
-    }
+    // pinned, so growing items don't reflow the bar
+    dock.style.width = `${dock.getBoundingClientRect().width.toFixed(2)}px`;
     dock.dataset.dockState = enabled ? "idle" : "static";
     dock.dataset.dockMax = "0.00";
   };
@@ -131,14 +113,13 @@ function createTopDockController(
 
   const trackPointer = (clientX: number) => {
     if (!enabled) return;
-    const options = getOptions();
     const rects = items.map((item) => item.element.getBoundingClientRect());
 
     items.forEach((item, index) => {
       const rect = rects[index];
       const centre = rect.left + rect.width * 0.5;
       const falloff = clamp(
-        1 - Math.abs(clientX - centre) / Math.max(1, options.proximity),
+        1 - Math.abs(clientX - centre) / PROXIMITY,
         0,
         1
       );
@@ -169,13 +150,12 @@ function createTopDockController(
 
   const tick = () => {
     if (enabled && animating) {
-      const options = getOptions();
       let moving = false;
       let peak = 0;
 
       for (const item of items) {
-        item.velocity += (item.target - item.value) * options.spring;
-        item.velocity *= options.damping;
+        item.velocity += (item.target - item.value) * SPRING;
+        item.velocity *= DAMPING;
         item.value += item.velocity;
 
         if (
@@ -271,17 +251,13 @@ function createTopDockController(
   };
 }
 
-export function useTopDock<T extends HTMLElement>(
-  options: Partial<TopDockOptions> = {}
-) {
+export function useTopDock<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const optionsRef = useRef<TopDockOptions>({ ...DEFAULTS, ...options });
-  optionsRef.current = { ...DEFAULTS, ...options };
 
   useEffect(() => {
     const dock = ref.current;
     if (!dock) return;
-    return createTopDockController(dock, () => optionsRef.current);
+    return createTopDockController(dock);
   }, []);
 
   return ref;

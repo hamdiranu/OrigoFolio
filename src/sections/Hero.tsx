@@ -1,4 +1,3 @@
-import AnimatedCounter from "@/components/AnimatedCounter";
 import Button from "@/components/Button";
 import { words } from "@/constants";
 import { revealDelay, revealRef } from "@/lib/reveal";
@@ -70,15 +69,13 @@ const Hero = () => {
             >
               <Button
                 text="See My Work"
+                href="#work"
                 className="md:w-80 md:h-16 w-60 h-12"
-                id="counter"
               />
             </div>
           </div>
         </header>
       </div>
-
-      <AnimatedCounter />
     </section>
   );
 };

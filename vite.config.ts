@@ -1,7 +1,9 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -457,10 +459,54 @@ const liveDemoButtonEdits: Edit[] = [
 ];
 
 // https://vite.dev/config/
+/**
+ * Runs netlify/functions/ask.mts on the dev server, the way Netlify runs it
+ * once deployed, so the chat box works with a plain `npm run dev`.
+ *
+ * ANTHROPIC_API_KEY comes from .env.local. It has no VITE_ prefix on purpose:
+ * Vite copies anything that has one into the public bundle.
+ */
+function askFunctionInDev(): Plugin {
+  return {
+    name: "ask-function-in-dev",
+    apply: "serve",
+    configureServer(server) {
+      const { mode, root } = server.config;
+      Object.assign(process.env, loadEnv(mode, root, "ANTHROPIC_"));
+
+      server.middlewares.use("/api/ask", async (req, res) => {
+        try {
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) chunks.push(chunk as Buffer);
+          const { default: handler } = await server.ssrLoadModule(
+            "/netlify/functions/ask.mts"
+          );
+          const response: Response = await handler(
+            new Request("http://localhost/api/ask", {
+              method: "POST",
+              headers: { "Content-Type": req.headers["content-type"] ?? "" },
+              body: Buffer.concat(chunks),
+            })
+          );
+          res.writeHead(response.status, Object.fromEntries(response.headers));
+          if (!response.body) res.end();
+          // stops the answer too when the browser goes away
+          else await pipeline(Readable.fromWeb(response.body as never), res);
+        } catch (error) {
+          if (res.headersSent) return void res.destroy();
+          console.error(error);
+          res.writeHead(500).end();
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    askFunctionInDev(),
     patchThreeuiSource(
       "temple-renderer",
       "temple-night/templeNightRenderer",

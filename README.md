@@ -35,14 +35,14 @@ Sections: Hero, Work, Experience, Skills, Education, and Contact.
 
 - React 19 + TypeScript
 - Vite
-- Three.js / React Three Fiber / Drei / postprocessing
+- Three.js / React Three Fiber / Drei
 - GSAP (with ScrollTrigger)
 - Tailwind CSS
 - EmailJS (contact form)
 
 ## <a name="features">🔋 Features</a>
 
-👉 Animated 3D room and desk scenes with selective bloom lighting
+👉 Scroll-driven 3D night temple as the page backdrop
 
 👉 3D tech-stack cards rendered from GLB models
 
@@ -62,11 +62,14 @@ public/
   images/svg/     icons
   images/logos/   tech logos
   models/         .glb 3D models
+netlify/
+  functions/      server code: the chat's answers
 src/
   components/     shared UI + three.js scenes
   constants/      all site content (copy, experience, education, links)
   sections/       page sections
   types/          shared TypeScript types
+tests/            unit tests, laid out like src/
 ```
 
 Site copy and data live in `src/constants/index.ts` — that's the single place to
@@ -84,15 +87,24 @@ npm install
 
 **Set up environment variables**
 
-Create a `.env` file in the project root:
+Create a `.env.local` file in the project root (git ignores it):
 
 ```env
 VITE_APP_EMAILJS_SERVICE_ID=
 VITE_APP_EMAILJS_TEMPLATE_ID=
 VITE_APP_EMAILJS_PUBLIC_KEY=
+
+ANTHROPIC_API_KEY=
 ```
 
-Replace the placeholders with your **[EmailJS](https://www.emailjs.com/)** credentials.
+The first three are your **[EmailJS](https://www.emailjs.com/)** credentials, for the message form.
+
+The last one is for the "Ask AI about me" chat, which Claude answers through
+`netlify/functions/ask.mts`. Create a key in the
+**[Claude Console](https://platform.claude.com/)**, and set a monthly spend limit there.
+Don't add a `VITE_` prefix to it: anything with that prefix is published with the site.
+
+When deploying to Netlify, add the same variables under the site's environment variables.
 
 **Run**
 
@@ -101,5 +113,15 @@ npm run dev      # start the dev server
 npm run build    # typecheck + production build
 npm run lint     # lint
 ```
+
+**Test**
+
+```bash
+npm test                # run the unit tests
+npm run test:watch      # rerun them as files change
+npm run test:coverage   # also measure coverage; fails below 90%
+```
+
+The tests never send an email or call Claude, and don't need the keys above.
 
 Open [http://localhost:3000](http://localhost:3000/) to view the site.
