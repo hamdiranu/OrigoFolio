@@ -499,6 +499,20 @@ section {
   z-index: 100;
   /* the wrapper spans the viewport but only the bar should catch clicks */
   pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* scrolled away from the top (hooks/useAutoHideNav.ts). The wrapper has no
+   height to take a percentage of, so this is a fixed distance that clears the
+   bar and its shadow at every size. */
+.navbar-dock.animated-top-dock-component[data-hidden="true"] {
+  transform: translateY(-200px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-dock.animated-top-dock-component {
+    transition: none;
+  }
 }
 
 /* the stage's film-grain overlay has nothing to sit on here */
