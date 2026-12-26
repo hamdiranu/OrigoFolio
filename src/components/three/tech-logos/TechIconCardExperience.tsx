@@ -22,9 +22,8 @@ const TechIconBadge = ({ model }: TechIconCardExperienceProps) => (
 
 const TechIconCardExperience = ({ model }: TechIconCardExperienceProps) => {
   const tier = usePerfTier();
-  const { ref, isVisible, hasBeenVisible } = useInViewport<HTMLDivElement>({
-    rootMargin: "300px",
-  });
+  const { ref, isVisible, hasBeenVisible } =
+    useInViewport<HTMLDivElement>("300px");
 
   if (tier === "minimal") return <TechIconBadge model={model} />;
 

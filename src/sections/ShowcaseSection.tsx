@@ -1,4 +1,5 @@
 import LiveDemoButton from "@/components/LiveDemoButton";
+import TitleHeader from "@/components/TitleHeader";
 import { projects } from "@/constants";
 import { revealDelay, revealRef } from "@/lib/reveal";
 import type { Project } from "@/types";
@@ -32,7 +33,11 @@ const AppShowcase = () => {
   return (
     <div id="work" className="app-showcase">
       <div className="w-full">
-        <div className="showcaselayout">
+        <TitleHeader
+          title="Project Portfolio"
+          sub="🚀 A look at what I’ve built"
+        />
+        <div className="showcaselayout mt-16">
           <div className="first-project-wrapper">
             <div ref={revealRef} className="image-wrapper reveal">
               <ProjectCover
@@ -79,15 +84,24 @@ const AppShowcase = () => {
                   style={revealDelay(200 + index * 150)}
                 >
                   {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label={`${project.title} — open the live demo`}
-                      className="project-link group"
-                    >
-                      {body}
-                    </a>
+                    <>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label={`${project.title} — open the live demo`}
+                        className="project-link group"
+                      >
+                        {body}
+                      </a>
+                      {/* beside the card's link, not in it: links can't nest */}
+                      <div className="mt-3">
+                        <LiveDemoButton
+                          href={project.liveUrl}
+                          label={`View the ${project.name} live demo`}
+                        />
+                      </div>
+                    </>
                   ) : (
                     body
                   )}
