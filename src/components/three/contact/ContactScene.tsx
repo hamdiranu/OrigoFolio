@@ -1,7 +1,7 @@
-import { OrbitControls } from "@react-three/drei";
+import { OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 
-import Computer from "./Computer";
+import Computer, { MODEL_PATH } from "./Computer";
 
 interface ContactSceneProps {
   /** Low tier: 1x resolution and no shadow map. */
@@ -9,6 +9,12 @@ interface ContactSceneProps {
 }
 
 const ContactScene = ({ lite }: ContactSceneProps) => {
+  // Wait for the model out here, before there is a canvas: the poster stays up
+  // while it downloads, and <Computer> finds it cached. Waiting inside would
+  // hide and re-show the live canvas, which under StrictMode costs it its
+  // WebGL context (see TechIconScene).
+  useGLTF(MODEL_PATH);
+
   return (
     <Canvas
       shadows={!lite}

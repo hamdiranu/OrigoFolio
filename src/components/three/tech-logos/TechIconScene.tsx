@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Environment, Float, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 
@@ -40,7 +41,14 @@ const TechIconScene = ({ model, isVisible, lite }: TechIconSceneProps) => {
             penumbra={1}
             intensity={2}
           />
-          <Environment preset="city" />
+          {/* The HDR loads after the canvas is already up, and the wait has to
+              stay in here. Left to reach the <Suspense> around the card, it
+              hides and re-shows the whole canvas; StrictMode then re-runs
+              Canvas's cleanup, which force-loses the live WebGL context half a
+              second later and leaves a white box. */}
+          <Suspense fallback={null}>
+            <Environment preset="city" />
+          </Suspense>
         </>
       )}
 

@@ -3,7 +3,7 @@ import { useGLTF } from "@react-three/drei";
 import type { ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
 
-const MODEL_PATH = "/models/desk_set_10_mb.glb";
+export const MODEL_PATH = "/models/desk_set_10_mb.glb";
 
 export function Computer(props: ThreeElements["group"]) {
   const { scene } = useGLTF(MODEL_PATH);
