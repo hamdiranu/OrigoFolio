@@ -95,8 +95,31 @@ section {
     @apply grid grid-cols-1 xl:grid-cols-12 gap-10;
   }
 
+  /* One full screen with the copy sat in its bottom-left corner, leaving the
+     temple the rest. The top padding is the navbar's, for windows too short to
+     fit it all. svh, not dvh: the copy hangs off the bottom edge, so it would
+     jump every time a phone's address bar slid away. */
   .hero-layout {
-    @apply relative z-10 xl:mt-20 mt-32 md:h-dvh h-[80vh] flex xl:items-center items-start justify-center;
+    @apply relative z-10 flex items-end justify-start pt-28 pb-10 md:pb-16;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* a soft shadow behind the copy, which otherwise crosses the temple's lit
+     windows and lanterns. Fades out before the section's own edge, so nothing
+     shows as a seam while scrolling into the counters. */
+  .hero-layout::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 66% 42% at 12% 60%,
+      rgba(5, 7, 10, 0.8),
+      rgba(5, 7, 10, 0.62) 45%,
+      transparent
+    );
   }
 
   .hero-text {
@@ -499,6 +522,20 @@ section {
   z-index: 100;
   /* the wrapper spans the viewport but only the bar should catch clicks */
   pointer-events: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* scrolled away from the top (hooks/useAutoHideNav.ts). The wrapper has no
+   height to take a percentage of, so this is a fixed distance that clears the
+   bar and its shadow at every size. */
+.navbar-dock.animated-top-dock-component[data-hidden="true"] {
+  transform: translateY(-200px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-dock.animated-top-dock-component {
+    transition: none;
+  }
 }
 
 /* the stage's film-grain overlay has nothing to sit on here */
@@ -540,19 +577,42 @@ section {
   pointer-events: none;
 }
 
-/* Painted stand-in for the temple world: the moon's red glow over a cold
-   night. It is what shows while the 3D scene builds, and the whole backdrop on
-   devices that skip WebGL (data-perf="minimal"). Pure gradients, so it costs a
-   single paint and nothing per frame. */
+/* A still of the temple world, taken from the live scene's opening view. It is
+   what shows while the 3D scene builds, and the whole backdrop on devices that
+   skip WebGL (data-perf="minimal"), so the temple is there for everyone. One
+   image and one paint, nothing per frame; the gradients underneath are just the
+   night sky until it arrives.
+
+   Three crops because the scene pulls its camera back as the window narrows,
+   and the live scene should fade in on top of the still rather than appear to
+   zoom. The wide one is wider than most windows on purpose: the scene scales by
+   height, so `cover` has to fit the still by height too. Only the crop that
+   matches is downloaded.
+
+   They are the median of several frames, which drops the film grain and falling
+   leaves and with them most of the file size. If the scene's look changes in
+   vite.config.ts, retake them: ?perf=high&adapt=0&dpr=1 with the canvas at
+   2420x1080, 1200x1200 and 820x1640. */
 .site-background__static {
+  --temple-still: url("/images/temple/temple-wide.webp");
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 70% 24%, #d8492f 0, #a62a1c 2.2%, transparent 2.6%),
-    radial-gradient(circle at 70% 24%, rgba(150, 36, 22, 0.42), transparent 22%),
-    radial-gradient(ellipse 90% 60% at 70% 24%, rgba(80, 18, 12, 0.35), transparent 70%),
-    radial-gradient(ellipse 120% 70% at 50% 115%, #0c1a1d 0%, transparent 60%),
-    linear-gradient(180deg, #06090d 0%, #071014 55%, #05070a 100%);
+    var(--temple-still) center / cover no-repeat,
+    radial-gradient(ellipse 90% 60% at 68% 14%, rgba(110, 40, 44, 0.5), transparent 70%),
+    linear-gradient(180deg, #1b2636 0%, #12181f 45%, #05070a 100%);
+}
+
+@media (max-aspect-ratio: 4/3) {
+  .site-background__static {
+    --temple-still: url("/images/temple/temple-square.webp");
+  }
+}
+
+@media (max-aspect-ratio: 3/5) {
+  .site-background__static {
+    --temple-still: url("/images/temple/temple-tall.webp");
+  }
 }
 
 /* the scene sits over the painted sky and fades in once its first frame is

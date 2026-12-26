@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { navLinks } from "@/constants";
+import { useAutoHideNav } from "@/hooks/useAutoHideNav";
 import { useTopDock } from "@/hooks/useTopDock";
 import { revealRef } from "@/lib/reveal";
 
@@ -34,10 +35,14 @@ const icons: Record<string, ReactNode> = {
 };
 
 const NavBar = () => {
+  const wrapperRef = useAutoHideNav<HTMLDivElement>();
   const dockRef = useTopDock<HTMLElement>();
 
   return (
-    <div className="navbar-dock animated-top-dock-component atd-modern">
+    <div
+      ref={wrapperRef}
+      className="navbar-dock animated-top-dock-component atd-modern"
+    >
       <header ref={revealRef} className="atd-modern__bar reveal reveal--down">
         <a className="atd-modern__brand" href="#hero">
           <span className="atd-modern__mark" aria-hidden="true">
