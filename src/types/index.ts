@@ -70,6 +70,5 @@ export interface Project {
 
 export interface SocialLink {
   name: string;
-  imgPath: string;
   url: string;
 }

@@ -288,7 +288,6 @@ const educationCards: EducationCard[] = [
 const socialLinks: SocialLink[] = [
   {
     name: "LinkedIn",
-    imgPath: "/images/png/linkedin.png",
     url: "https://linkedin.com/in/hamdi-ranuharja",
   },
 ];
@@ -307,6 +306,8 @@ const contactDetails = {
   linkedin: "linkedin.com/in/hamdi-ranuharja",
   linkedinUrl: "https://linkedin.com/in/hamdi-ranuharja",
   languages: "Indonesian, English",
+  location: "Jakarta, Indonesia",
+  timeZone: "Asia/Jakarta",
 };
 
 export {
