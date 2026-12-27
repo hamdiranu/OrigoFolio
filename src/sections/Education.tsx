@@ -22,27 +22,32 @@ const Education = () => {
               className="reveal break-inside-avoid-column"
               style={revealDelay(index * 150)}
             >
-              <GlowCard index={index}>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-bold">{card.institution}</p>
-                    <p className="text-white-50">{card.qualification}</p>
-                    <p className="text-white-50 text-sm mt-1">
-                      🗓️&nbsp;{card.date}
-                    </p>
-                  </div>
+              <GlowCard>
+                {/* the logo goes above the text until the card itself has room
+                    for both side by side. The screen's width can't tell: two
+                    columns on a tablet are as narrow as one on a phone. */}
+                <div className="@container">
+                  <div className="flex flex-col-reverse items-start gap-5 @md:flex-row @md:justify-between @md:gap-4">
+                    <div>
+                      <p className="font-bold">{card.institution}</p>
+                      <p className="text-white-50">{card.qualification}</p>
+                      <p className="text-white-50 text-sm mt-1">
+                        🗓️&nbsp;{card.date}
+                      </p>
+                    </div>
 
-                  {/* both crests are dark artwork on a transparent background, so
-                      they need a light chip to be legible on the dark card; the
-                      chip clips each logo's padding to a common height */}
-                  <div className="bg-white rounded-lg h-16 px-4 flex-none flex items-center justify-center overflow-hidden">
-                    <img
-                      src={card.logoPath}
-                      alt={`${card.institution} logo`}
-                      className={`${card.logoHeightClass ?? "h-10"} w-auto object-contain`}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    {/* both crests are dark artwork on a transparent background,
+                        so they need a light chip to be legible on the dark card;
+                        the chip clips each logo's padding to a common height */}
+                    <div className="bg-white rounded-lg h-16 px-4 flex-none flex items-center justify-center overflow-hidden">
+                      <img
+                        src={card.logoPath}
+                        alt={`${card.institution} logo`}
+                        className={`${card.logoHeightClass ?? "h-10"} w-auto object-contain`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
                   </div>
                 </div>
 

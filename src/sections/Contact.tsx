@@ -2,6 +2,7 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 
 import AskAi from "@/components/AskAi";
+import PillFace from "@/components/PillFace";
 import TitleHeader from "@/components/TitleHeader";
 import { contactDetails } from "@/constants";
 import { revealDelay, revealRef } from "@/lib/reveal";
@@ -69,7 +70,7 @@ const Contact = () => {
           <div className="xl:col-span-5 flex flex-col gap-7">
             <div
               ref={revealRef}
-              className="card-border rounded-xl p-10 flex flex-col gap-4 reveal"
+              className="card-border contact-card p-10 flex flex-col gap-4 reveal"
             >
               <a
                 href={`mailto:${contactDetails.email}`}
@@ -101,7 +102,7 @@ const Contact = () => {
 
           <div
             ref={revealRef}
-            className="xl:col-span-7 flex card-border rounded-xl p-10 reveal"
+            className="xl:col-span-7 flex card-border contact-card p-10 reveal"
             style={revealDelay(120)}
           >
             <form
@@ -156,24 +157,16 @@ const Contact = () => {
               <div className="flex flex-col">
                 {/* aria-disabled rather than disabled, which would drop
                     keyboard focus; handleSubmit ignores a second press */}
-                <button type="submit" aria-disabled={sending}>
-                  {sending ? (
-                    <div className="cta-button cursor-wait gap-3">
-                      <div className="bg-circle" />
-                      <span className="relative size-5 rounded-full border-2 border-black/25 border-t-black animate-spin" />
-                      <p className="relative uppercase md:text-lg text-black">
-                        Sending…
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="cta-button group">
-                      <div className="bg-circle" />
-                      <p className="text">Send Message</p>
-                      <div className="arrow-wrapper">
-                        <img src="/images/svg/arrow-down.svg" alt="arrow" />
-                      </div>
-                    </div>
-                  )}
+                <button
+                  type="submit"
+                  aria-disabled={sending}
+                  className="pill-button w-full h-12 md:h-15"
+                >
+                  <PillFace
+                    text={sending ? "Sending…" : "Send Message"}
+                    icon="send"
+                    busy={sending}
+                  />
                 </button>
 
                 {/* always here, so screen readers notice when it fills in */}

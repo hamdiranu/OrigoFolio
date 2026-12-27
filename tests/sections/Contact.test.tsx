@@ -82,6 +82,7 @@ describe("the message form", () => {
     await userEvent.click(messageButton());
 
     expect(messageButton()).toHaveTextContent("Sending…");
+    expect(messageButton().querySelector(".pill-button__spinner")).toBeVisible();
     expect(messageButton()).toHaveAttribute("aria-disabled", "true");
     expect(field("Your Message")).toHaveAttribute("readonly");
     await userEvent.click(messageButton());
@@ -89,6 +90,7 @@ describe("the message form", () => {
 
     await act(async () => finish());
     expect(messageButton()).toHaveTextContent("Send Message");
+    expect(messageButton().querySelector(".pill-button__spinner")).toBeNull();
   });
 
   it("confirms a sent message and clears the form", async () => {

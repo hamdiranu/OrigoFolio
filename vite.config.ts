@@ -389,75 +389,6 @@ const templeEdits: Edit[] = [
     },
 ];
 
-/**
- * The showcase's live-demo CTA is threeui's SpinningBorderButton. Its label is
- * baked into the sandboxed srcdoc the component renders — there is no prop for
- * it — and the packaged wording, "Request Demo", reads as a sales enquiry
- * rather than a link to something already running. Rewrite it at the source.
- */
-const liveDemoButtonEdits: Edit[] = [
-  {
-    why: "live demo button: label",
-    // The surrounding button carries Tailwind's `uppercase`, so the rendered
-    // label reads LIVE DEMO.
-    find: ">Request Demo</span>",
-    replace: ">Live Demo</span>",
-  },
-  {
-    why: "live demo button: transparency and hover bridge",
-    // Two things the packaged embed cannot do on its own.
-    //
-    // Background: the effect host injects `body { background: #111318
-    // !important }` into every isolated srcdoc, which lands on the showcase as
-    // a hard-edged charcoal rectangle. That rule is injected *after* this block,
-    // so a matching `body { ... !important }` here loses on source order —
-    // `html body` outranks it on specificity and wins regardless of order.
-    // The host rule is `html, body { ... }`, and it also sets `color-scheme:
-    // dark`, which by itself gives the iframe an opaque UA canvas — so both
-    // declarations have to be beaten, on the root as well as on body. A plain
-    // `html` selector ties the host on specificity and then loses on order;
-    // `:root` (0,1,0) outranks it, and `html body` (0,0,2) outranks the body
-    // half. Both halves are needed: the root background alone still paints
-    // opaque, and so does resetting color-scheme alone. Measured against the
-    // live srcdoc rather than reasoned about.
-    // Patching the source's own `background: #000000` instead does nothing;
-    // the host's rule overrides that too. The pill keeps its own zinc gradient.
-    //
-    // Hover: the spinning border is opacity-0 until :hover, and the anchor
-    // wrapping this has to take the pointer for the link to work at all — so
-    // the iframe never sees :hover and the beam would never run. Nothing in the
-    // srcdoc listens for messages, so add the bridge here: LiveDemoButton posts
-    // { threeuiRuntime: { hover } } on enter/leave and focus/blur, and these
-    // rules stand in for the hover classes. The spans are, in order, the conic
-    // spin beam, the static border it replaces, and the button surface.
-    //
-    // !important throughout because Tailwind ships from its CDN at runtime and
-    // injects its utilities after this block.
-    find: ["  </style>", "</head>"].join("\n"),
-    replace: [
-      "  </style>",
-      "  <style>",
-      "    :root, html body { background: transparent !important; color-scheme: normal !important; }",
-      "    body.threeui-hover button.group {",
-      "      transform: translateY(-2px);",
-      "      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);",
-      "    }",
-      "    body.threeui-hover button.group > span:nth-child(1) { opacity: 1 !important; }",
-      "    body.threeui-hover button.group > span:nth-child(2) { opacity: 0 !important; }",
-      "    body.threeui-hover button.group > span:nth-child(3) { color: #fff !important; }",
-      "  </style>",
-      "  <script>",
-      '    addEventListener("message", function (event) {',
-      "      var runtime = event.data && event.data.threeuiRuntime;",
-      '      if (!runtime || typeof runtime.hover === "undefined") return;',
-      '      document.body.classList.toggle("threeui-hover", !!runtime.hover);',
-      "    });",
-      "  <\\/script>",
-      "</head>",
-    ].join("\n"),
-  },
-];
-
 // https://vite.dev/config/
 /**
  * Runs netlify/functions/ask.mts on the dev server, the way Netlify runs it
@@ -511,11 +442,6 @@ export default defineConfig({
       "temple-renderer",
       "temple-night/templeNightRenderer",
       templeEdits
-    ),
-    patchThreeuiSource(
-      "live-demo-button",
-      "neuform-isolated/sources/spinning-border-button",
-      liveDemoButtonEdits
     ),
   ],
   // the transform above has to see the package's real source, which it can't if

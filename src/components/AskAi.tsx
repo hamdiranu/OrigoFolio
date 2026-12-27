@@ -135,7 +135,7 @@ const AskAi = () => {
   return (
     <div
       ref={revealRef}
-      className="card-border rounded-xl p-6 md:p-10 flex-1 flex flex-col gap-5 reveal"
+      className="card-border contact-card p-6 md:p-10 flex-1 flex flex-col gap-5 reveal"
       style={revealDelay(80)}
     >
       <div>
@@ -159,7 +159,7 @@ const AskAi = () => {
               key={question}
               type="button"
               onClick={() => send(question)}
-              className="cursor-pointer rounded-md border border-white/15 px-4 py-3 text-left text-white-50 transition-colors hover:border-white-50 hover:text-white focus-visible:border-white focus-visible:outline-none"
+              className="cursor-pointer rounded-[0.625rem] border border-white/15 px-4 py-3 text-left text-white-50 transition-colors hover:border-white-50 hover:text-white focus-visible:border-white focus-visible:outline-none"
             >
               {question}
             </button>
@@ -215,7 +215,7 @@ const AskAi = () => {
         <button
           type="submit"
           disabled={!answering && !draft.trim()}
-          className="shrink-0 cursor-pointer rounded-md bg-white-50 px-5 font-medium text-black transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-default disabled:opacity-50"
+          className="shrink-0 cursor-pointer rounded-[0.625rem] bg-white-50 px-5 font-medium text-black transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-default disabled:opacity-50"
         >
           {answering ? "Stop" : "Send"}
         </button>

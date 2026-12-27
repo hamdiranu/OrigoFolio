@@ -35,7 +35,7 @@ const lazySections: {
   { load: loadLogoShowcase, placeholder: "min-h-[250px]" },
   { load: loadFeatureCards, placeholder: "min-h-[400px]" },
   { load: loadExperience, anchor: "experience", placeholder: "min-h-[1500px]" },
-  { load: loadTechStack, anchor: "skills", placeholder: "min-h-[900px]" },
+  { load: loadTechStack, anchor: "skills", placeholder: "min-h-[700px]" },
   { load: loadEducation, anchor: "education", placeholder: "min-h-[650px]" },
   { load: loadContact, anchor: "contact", placeholder: "min-h-[1000px]" },
   { load: loadFooter, placeholder: "min-h-[150px]" },

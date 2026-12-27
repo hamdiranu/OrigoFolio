@@ -95,7 +95,7 @@ const AppShowcase = () => {
                         {body}
                       </a>
                       {/* beside the card's link, not in it: links can't nest */}
-                      <div className="mt-3">
+                      <div className="mt-5">
                         <LiveDemoButton
                           href={project.liveUrl}
                           label={`View the ${project.name} live demo`}
