@@ -8,6 +8,7 @@ import {
   contactDetails,
   educationCards,
   expCards,
+  navLinks,
   projects,
   socialLinks,
   techMarquee,
@@ -157,17 +158,63 @@ describe("the simpler sections", () => {
       expect(screen.getAllByText(label)).toHaveLength(2);
     }
   });
+});
 
-  it("Footer has the email, the social links and this year", () => {
-    vi.useFakeTimers({ now: new Date("2031-05-01") });
+describe("Footer", () => {
+  it("links to the email, live projects, page sections and profiles", () => {
     render(<Footer />);
-    expect(
-      screen.getByRole("link", { name: contactDetails.email })
-    ).toHaveAttribute("href", `mailto:${contactDetails.email}`);
-    for (const { name, url } of socialLinks) {
-      expect(screen.getByRole("link", { name })).toHaveAttribute("href", url);
+    const href = (name: string) =>
+      screen.getByRole("link", { name }).getAttribute("href");
+    expect(href(contactDetails.email)).toBe(`mailto:${contactDetails.email}`);
+    expect(href("Email")).toBe(`mailto:${contactDetails.email}`);
+    expect(href("Phone")).toBe(`tel:${contactDetails.phone}`);
+    expect(href("Back to top ↑")).toBe("#hero");
+    for (const { name, liveUrl } of projects) expect(href(name)).toBe(liveUrl);
+    for (const { name, link } of navLinks) expect(href(name)).toBe(link);
+    for (const { name, url } of socialLinks) expect(href(name)).toBe(url);
+  });
+
+  it("opens other sites in a new tab, and this one in place", () => {
+    render(<Footer />);
+    for (const link of screen.getAllByRole("link")) {
+      const elsewhere = link.getAttribute("href")?.startsWith("http");
+      expect(link.getAttribute("target")).toBe(elsewhere ? "_blank" : null);
     }
+  });
+
+  it("leaves out a project with no live site", async () => {
+    const [first, second] = projects;
+    const constants = await import("@/constants");
+    vi.resetModules();
+    vi.doMock("@/constants", () => ({
+      ...constants,
+      projects: [first, { ...second, liveUrl: undefined }],
+    }));
+    const { default: Foot } = await import("@/sections/Footer");
+    render(<Foot />);
+    expect(screen.getByRole("link", { name: first.name })).toBeInTheDocument();
+    expect(screen.queryByText(second.name)).toBeNull();
+  });
+
+  it("tells the time in Jakarta, and keeps up with it", () => {
+    vi.useFakeTimers({ now: new Date("2031-05-01T09:56:30Z") });
+    render(<Footer />);
+    const place = screen.getByText(/local time/);
+    expect(place).toHaveTextContent("Jakarta, Indonesia · 04:56 pm local time");
+    act(() => void vi.advanceTimersByTime(29_999));
+    expect(place).toHaveTextContent("04:56 pm");
+    act(() => void vi.advanceTimersByTime(1));
+    expect(place).toHaveTextContent("04:57 pm");
+    act(() => void vi.advanceTimersByTime(60_000));
+    expect(place).toHaveTextContent("04:58 pm");
+  });
+
+  it("spells the name out for the eye only, and has this year", () => {
+    vi.useFakeTimers({ now: new Date("2031-05-01") });
+    const { container } = render(<Footer />);
+    const letters = container.querySelector(".footer__name");
+    expect(letters).toHaveTextContent("HamdiRanuharja");
+    expect(letters).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByText(/© 2031 Hamdi Ranuharja/)).toBeInTheDocument();
   });
 });
-

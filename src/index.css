@@ -471,31 +471,111 @@ section {
   }
 
   .footer {
-    @apply my-10 md:mt-20 mt-10 text-white-50 px-5 md:px-20 xl:px-20 flex items-center justify-center;
+    @apply mt-10 md:mt-20 px-5 md:px-20 pt-16 md:pt-24 pb-6 text-sm;
+    background: #07080e;
+    border-top: 1px solid rgba(104, 146, 255, 0.16);
+    color: #8b91a5;
 
-    .footer-container {
-      @apply grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0 w-full;
+    a {
+      @apply text-white transition-colors;
+
+      &:hover {
+        color: #7fb8ff;
+      }
+
+      &:focus-visible {
+        @apply rounded-sm outline-2 outline-offset-4 outline-white;
+      }
     }
+  }
+
+  .footer__top {
+    @apply grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr];
+
+    h2 {
+      @apply mb-3 font-mono text-xs uppercase tracking-[0.15em];
+    }
+
+    li a {
+      @apply inline-block py-1 text-base;
+    }
+  }
+
+  .footer__intro {
+    @apply col-span-full lg:col-span-1;
 
     p {
-      @apply text-center md:text-start cursor-pointer;
+      @apply mt-3;
+    }
+  }
+
+  .footer__email {
+    @apply text-2xl md:text-3xl font-medium tracking-tight;
+  }
+
+  /* The name, edge to edge: each size is the width of the longest line over
+     that line's own width in ems, so change them if the name or font does. The
+     padding, cancelled by the margin, leaves room for a lit letter's glow. */
+  .footer__name {
+    --glow-room: 1.25rem;
+    container-type: inline-size;
+    @apply mt-20 md:mt-28 overflow-hidden font-semibold uppercase text-white select-none;
+    padding: var(--glow-room);
+    margin-inline: calc(var(--glow-room) * -1);
+  }
+
+  .footer__word {
+    @apply block whitespace-nowrap;
+    margin-left: -0.063em;
+    font-size: calc(100cqw / 6.51);
+    line-height: 0.74;
+    letter-spacing: 0.03em;
+
+    & + & {
+      margin-top: 0.16em;
     }
 
-    .socials {
-      @apply flex items-center justify-center gap-5;
+    @variant md {
+      display: inline-block;
+      font-size: calc(100cqw / 10.43);
 
-      .icon {
-        @apply flex justify-center items-center rounded-xl size-10 md:size-12 cursor-pointer transition-all duration-500 hover:bg-black-50;
-        border: 1px solid var(--glass-border);
-        background: var(--glass-bg);
-        backdrop-filter: var(--glass-blur);
-        -webkit-backdrop-filter: var(--glass-blur);
-      }
-
-      img {
-        @apply inline-block;
+      & + & {
+        margin-top: 0;
+        margin-left: 0.28em;
       }
     }
+  }
+
+  /* starts below the edge of .footer__name, which hides it, and rises into
+     place once lib/reveal.ts sees the name on screen */
+  .footer__letter {
+    @apply inline-block;
+    translate: 0 calc(100% + var(--glow-room));
+    transition:
+      translate 1s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      color 0.6s ease,
+      text-shadow 0.6s ease;
+
+    .is-revealed & {
+      translate: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: #8cc4ff;
+        text-shadow: 0 0 0.25em rgba(60, 140, 255, 0.75);
+        transition-duration: 1s, 0.1s, 0.1s;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      translate: none;
+    }
+  }
+
+  .footer__end {
+    @apply mt-3 pt-5 flex flex-col gap-2 md:flex-row md:justify-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
 

@@ -38,7 +38,7 @@ const lazySections: {
   { load: loadTechStack, anchor: "skills", placeholder: "min-h-[700px]" },
   { load: loadEducation, anchor: "education", placeholder: "min-h-[650px]" },
   { load: loadContact, anchor: "contact", placeholder: "min-h-[1000px]" },
-  { load: loadFooter, placeholder: "min-h-[150px]" },
+  { load: loadFooter, placeholder: "min-h-[600px]" },
 ];
 
 const preloadAllSections = () =>
