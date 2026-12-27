@@ -11,7 +11,7 @@ import {
   projects,
   socialLinks,
   techMarquee,
-  techStackIcons,
+  tools,
   words,
 } from "@/constants";
 import Education from "@/sections/Education";
@@ -22,10 +22,7 @@ import Hero from "@/sections/Hero";
 import LogoShowcase from "@/sections/LogoShowcase";
 import ShowcaseSection from "@/sections/ShowcaseSection";
 import TechStack from "@/sections/TechStack";
-
-vi.mock("@designcodeio/threeui/components/SpinningBorderButton", () => ({
-  SpinningBorderButton: () => null,
-}));
+import { setMedia } from "../helpers/browser";
 
 afterEach(() => {
   ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
@@ -105,9 +102,21 @@ describe("Experience", () => {
 });
 
 describe("TechStack", () => {
-  it("shows every skill", () => {
+  it("shows every skill in orbit on a phone", () => {
     render(<TechStack />);
-    for (const { name } of techStackIcons) {
+    expect(
+      screen.getByRole("heading", { name: /My stack.*build and ship with/ })
+    ).toBeInTheDocument();
+    for (const { name } of tools) {
+      expect(screen.getByRole("button", { name })).toBeInTheDocument();
+    }
+  });
+
+  it("shows them either side of the ring on a wide screen", () => {
+    setMedia("(min-width: 1024px)", true);
+    render(<TechStack />);
+    expect(screen.queryByRole("button")).toBeNull();
+    for (const { name } of tools) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
   });
@@ -121,6 +130,17 @@ describe("the simpler sections", () => {
       expect(screen.getByText(qualification)).toBeInTheDocument();
       expect(screen.getByAltText(`${institution} logo`)).toBeInTheDocument();
     }
+  });
+
+  it("Education gives a logo with no height of its own the usual one", async () => {
+    const [, school] = educationCards; // its own height is h-28
+    vi.resetModules();
+    vi.doMock("@/constants", () => ({
+      educationCards: [{ ...school, logoHeightClass: undefined }],
+    }));
+    const { default: Schools } = await import("@/sections/Education");
+    render(<Schools />);
+    expect(screen.getByAltText(`${school.institution} logo`)).toHaveClass("h-10");
   });
 
   it("FeatureCards shows each strength", () => {

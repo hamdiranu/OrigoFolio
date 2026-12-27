@@ -67,7 +67,8 @@ describe("revealRef", () => {
 
   it.each([
     ["the font fails to load", { load: () => Promise.reject(new Error("404")) }],
-    ["the browser has no font API", undefined],
+    // null, as undefined would get load()'s default: a font API that works
+    ["the browser has no font API", null],
   ])("still reveals when %s", async (_, fonts) => {
     const { revealRef, openGate } = await load(fonts);
     const element = document.createElement("p");

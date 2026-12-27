@@ -1,30 +1,21 @@
-/**
- * A reusable CTA button component: a link styled as a button. In-page links
- * ("#work") are picked up by App's click handler, which mounts the lazy
- * sections first and then scrolls smoothly to the target.
- */
+import PillFace from "@/components/PillFace";
 
 interface ButtonProps {
   text: string;
   href: string;
+  icon: "send" | "work";
   className?: string;
 }
 
-const Button = ({ text, href, className }: ButtonProps) => {
-  return (
-    <a
-      href={href}
-      className={`${className ?? ""} cta-wrapper`} // Add base + extra class names
-    >
-      <div className="cta-button group">
-        <div className="bg-circle" />
-        <p className="text">{text}</p>
-        <div className="arrow-wrapper">
-          <img src="/images/svg/arrow-down.svg" alt="" />
-        </div>
-      </div>
-    </a>
-  );
-};
+/**
+ * A link styled as a button. In-page links ("#work") are picked up by App's
+ * click handler, which mounts the lazy sections first and then scrolls
+ * smoothly to the target.
+ */
+const Button = ({ text, href, icon, className = "" }: ButtonProps) => (
+  <a href={href} className={`pill-button ${className}`}>
+    <PillFace text={text} icon={icon} />
+  </a>
+);
 
 export default Button;

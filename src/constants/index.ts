@@ -5,7 +5,7 @@ import type {
   NavLink,
   Project,
   SocialLink,
-  TechStackIcon,
+  Tool,
   WordItem,
 } from "@/types";
 
@@ -125,43 +125,106 @@ const abilities: Ability[] = [
   },
 ];
 
-const techStackIcons: TechStackIcon[] = [
+// The skills section shows these in this order: clockwise round the ring on wide
+// screens, and one at a time in the card on phones. Only what the experience and
+// projects above, or this site itself, actually use. The logos are from
+// simpleicons.org (CC0), with the near-black ones turned white for the night sky.
+const tools: Tool[] = [
   {
     name: "React.js",
-    modelPath: "/models/react_logo-transformed.glb",
-    scale: 1,
-    rotation: [0, 0, 0],
-    badge: "⚛",
+    icon: "/images/tools/react.svg",
+    kind: "Framework",
+    note: "Micro front-ends at Blue Bird Group.",
   },
-  // Both SVG-extruded logos are only ~0.1 units wide, so they need a much
-  // larger scale than the other models to match their on-card size.
   {
     name: "TypeScript",
-    modelPath: "/models/ts-logo.glb",
-    scale: 47,
-    rotation: [0, 0, 0],
-    badge: "TS",
+    icon: "/images/tools/typescript.svg",
+    kind: "Language",
+    note: "Behind Midatyche and DummyJSON Store.",
+  },
+  {
+    name: "Next.js",
+    icon: "/images/tools/nextjs.svg",
+    kind: "Framework",
+    note: "Runs Bird Garage, and client work at Alterra.",
+  },
+  {
+    name: "Vue.js",
+    icon: "/images/tools/vue.svg",
+    kind: "Framework",
+    note: "Client products at Alterra, and DummyJSON Store.",
+  },
+  {
+    name: "JavaScript",
+    icon: "/images/tools/javascript.svg",
+    kind: "Language",
+    note: "The language under every framework here.",
+  },
+  {
+    name: "Vite",
+    icon: "/images/tools/vite.svg",
+    kind: "Build tool",
+    note: "Builds the micro apps at Blue Bird Group.",
+  },
+  {
+    name: "Nx",
+    icon: "/images/tools/nx.svg",
+    kind: "Monorepo",
+    note: "Keeps those micro apps modular as they grow.",
+  },
+  {
+    name: "Tailwind CSS",
+    icon: "/images/tools/tailwind.svg",
+    kind: "Styling",
+    note: "Styles the page you are looking at.",
   },
   {
     name: "Vitest",
-    modelPath: "/models/vitest-logo.glb",
-    scale: 45,
-    rotation: [0, 0, 0],
-    badge: "Vi",
+    icon: "/images/tools/vitest.svg",
+    kind: "Testing",
+    note: "Unit tests, with coverage held above 80%.",
+  },
+  {
+    name: "Jest",
+    icon: "/images/tools/jest.svg",
+    kind: "Testing",
+    note: "Unit tests, alongside Vitest.",
   },
   {
     name: "Node.js",
-    modelPath: "/models/node-transformed.glb",
-    scale: 5,
-    rotation: [0, -Math.PI / 2, 0],
-    badge: "JS",
+    icon: "/images/tools/nodejs.svg",
+    kind: "Runtime",
+    note: "Connects front ends to back-end services.",
   },
   {
-    name: "Git & CI/CD",
-    modelPath: "/models/git-svg-transformed.glb",
-    scale: 0.05,
-    rotation: [0, -Math.PI / 4, 0],
-    badge: "Git",
+    name: "Git",
+    icon: "/images/tools/git.svg",
+    kind: "Version control",
+    note: "Code review and CI/CD on the way to release.",
+  },
+  {
+    name: "HTML5",
+    icon: "/images/tools/html5.svg",
+    kind: "Markup",
+    note: "Pages that hold up on desktop and mobile.",
+  },
+  {
+    name: "GSAP",
+    icon: "/images/tools/gsap.svg",
+    kind: "Animation",
+    note: "Moves Bird Garage, and this page as you scroll.",
+  },
+  {
+    name: "Three.js",
+    icon: "/images/tools/threejs.svg",
+    kind: "3D",
+    note: "Draws Bird Garage, and the temple behind this page.",
+  },
+  {
+    name: "TanStack Query",
+    icon: "/images/tools/tanstack-query.svg",
+    kind: "Data fetching",
+    note: "Keeps DummyJSON Store’s data fresh.",
   },
 ];
 
@@ -256,6 +319,6 @@ export {
   projects,
   socialLinks,
   techMarquee,
-  techStackIcons,
+  tools,
   words,
 };

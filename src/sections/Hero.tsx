@@ -70,7 +70,8 @@ const Hero = () => {
               <Button
                 text="See My Work"
                 href="#work"
-                className="md:w-80 md:h-16 w-60 h-12"
+                icon="work"
+                className="md:w-80 md:h-15 w-60 h-12"
               />
             </div>
           </div>

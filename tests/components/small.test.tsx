@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import Button from "@/components/Button";
 import GlowCard from "@/components/GlowCard";
@@ -9,21 +9,17 @@ import TitleHeader from "@/components/TitleHeader";
 import { navLinks } from "@/constants";
 import { placeAt } from "../helpers/browser";
 
-vi.mock("@designcodeio/threeui/components/SpinningBorderButton", () => ({
-  SpinningBorderButton: () => <iframe title="button" />,
-}));
-
 describe("Button", () => {
   it("is a link with the given text and classes", () => {
-    render(<Button text="See My Work" href="#work" className="w-60" />);
+    render(<Button text="See My Work" href="#work" icon="work" className="w-60" />);
     const link = screen.getByRole("link", { name: "See My Work" });
     expect(link).toHaveAttribute("href", "#work");
-    expect(link).toHaveClass("w-60", "cta-wrapper");
+    expect(link).toHaveClass("w-60", "pill-button");
   });
 
   it("works without extra classes", () => {
-    render(<Button text="Go" href="#work" />);
-    expect(screen.getByRole("link").className.trim()).toBe("cta-wrapper");
+    render(<Button text="Go" href="#work" icon="send" />);
+    expect(screen.getByRole("link").className.trim()).toBe("pill-button");
   });
 });
 
@@ -43,7 +39,7 @@ describe("GlowCard", () => {
     ["left", 0, 50, 240],
     ["above", 100, 0, 330],
   ])("turns the glow towards a cursor to the %s", (_, clientX, clientY, start) => {
-    render(<GlowCard index={2}>content</GlowCard>);
+    render(<GlowCard>content</GlowCard>);
     const card = screen.getByText("content");
     placeAt(card, { width: 200, height: 100 });
     fireEvent.mouseMove(card, { clientX, clientY });
@@ -60,23 +56,11 @@ describe("LiveDemoButton", () => {
     expect(link).toHaveAttribute("rel", "noreferrer noopener");
   });
 
-  it("runs the border effect on hover and on keyboard focus", () => {
+  it("is drawn by the page itself, so nothing can load late or cut it off", () => {
     render(<LiveDemoButton href="https://demo.test" label="View the demo" />);
     const link = screen.getByRole("link");
-    const frame = screen.getByTitle<HTMLIFrameElement>("button").contentWindow!;
-    const post = vi.spyOn(frame, "postMessage").mockImplementation(() => {});
-    const lastHover = () =>
-      (post.mock.lastCall?.[0] as { threeuiRuntime: { hover: number } })
-        .threeuiRuntime.hover;
-
-    fireEvent.mouseEnter(link);
-    expect(lastHover()).toBe(1);
-    fireEvent.mouseLeave(link);
-    expect(lastHover()).toBe(0);
-    fireEvent.focus(link);
-    expect(lastHover()).toBe(1);
-    fireEvent.blur(link);
-    expect(lastHover()).toBe(0);
+    expect(link).toHaveTextContent("Live Demo");
+    expect(link.querySelector("iframe")).toBeNull();
   });
 });
 

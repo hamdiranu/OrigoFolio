@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 
 import * as content from "@/constants";
 
-/** Every "/images/…" and "/models/…" path anywhere in the site's content. */
+/** Every "/images/…" path anywhere in the site's content. */
 function filesIn(value: unknown): string[] {
   if (typeof value === "string") {
-    return /^\/(images|models)\//.test(value) ? [value] : [];
+    return /^\/images\//.test(value) ? [value] : [];
   }
   if (value && typeof value === "object") {
     if ("base" in value) {
@@ -27,7 +27,12 @@ function linksIn(value: unknown): string[] {
 }
 
 describe("site content", () => {
-  it("only names pictures and models that exist", () => {
+  it("names each tool once", () => {
+    const names = content.tools.map(({ name }) => name);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it("only names pictures that exist", () => {
     const files = filesIn({ ...content });
     expect(files.length).toBeGreaterThan(10);
     expect(files.filter((file) => !existsSync(`public${file}`))).toEqual([]);

@@ -26,8 +26,8 @@
 ## <a name="introduction">🤖 Introduction</a>
 
 A personal portfolio site presenting my experience, the products I've shipped,
-and the stack I work in. It pairs a conventional content layout with animated
-3D scenes rendered through React Three Fiber, and scroll-driven motion via GSAP.
+and the stack I work in. It pairs a conventional content layout with an animated
+3D backdrop drawn with Three.js, and scroll-driven motion via GSAP.
 
 Sections: Hero, Work, Experience, Skills, Education, and Contact.
 
@@ -35,7 +35,7 @@ Sections: Hero, Work, Experience, Skills, Education, and Contact.
 
 - React 19 + TypeScript
 - Vite
-- Three.js / React Three Fiber / Drei
+- Three.js
 - GSAP (with ScrollTrigger)
 - Tailwind CSS
 - EmailJS (contact form)
@@ -44,11 +44,11 @@ Sections: Hero, Work, Experience, Skills, Education, and Contact.
 
 👉 Scroll-driven 3D night temple as the page backdrop
 
-👉 3D tech-stack cards rendered from GLB models
+👉 Skills ring that lights up tool by tool, and logos in orbit on phones
 
 👉 GSAP-powered scroll and timeline animations
 
-👉 Viewport-aware rendering — 3D canvases pause when off-screen
+👉 Viewport-aware rendering — sections load as you reach them, and animations pause off-screen
 
 👉 Responsive layout built with Tailwind CSS
 
@@ -60,7 +60,7 @@ Sections: Hero, Work, Experience, Skills, Education, and Contact.
 public/
   images/png/     raster imagery
   images/svg/     icons
-  images/logos/   tech logos
+  images/tools/   tool logos for the skills section
   models/         .glb 3D models
 netlify/
   functions/      server code: the chat's answers

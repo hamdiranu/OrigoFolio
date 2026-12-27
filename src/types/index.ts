@@ -14,13 +14,13 @@ export interface Ability {
   desc: string;
 }
 
-export interface TechStackIcon {
+export interface Tool {
   name: string;
-  modelPath: string;
-  scale: number;
-  rotation: [number, number, number];
-  /** Short mark shown instead of the 3D model on devices without WebGL. */
-  badge: string;
+  icon: string;
+  /** What sort of tool it is, shown above its name on phones. */
+  kind: string;
+  /** One line on where it was used, shown below its name on phones. */
+  note: string;
 }
 
 export interface ExpCard {
